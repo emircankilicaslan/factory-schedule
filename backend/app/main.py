@@ -43,6 +43,7 @@ def get_work_orders(db: Session = Depends(get_db)):
 @app.patch("/operations/{op_id}", response_model=schemas.Operation, response_model_by_alias=False)
 def update_operation(op_id: str, body: schemas.OperationUpdate, db: Session = Depends(get_db)):
     """Bir operasyonun başlangıç/bitişini günceller. Kural ihlalinde 409, geçersiz aralıkta 422 döner."""
+    crud.lock_schedule(db)  # okumalardan önce: bekleyen istek, öncekinin yazdığını görür
     op = crud.get_operation(db, op_id)
     if op is None:
         raise HTTPException(status_code=404, detail="Operation not found")

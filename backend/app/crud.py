@@ -1,9 +1,23 @@
 from typing import List, Optional
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from . import models
+
+
+SCHEDULE_LOCK_KEY = 74_201  # uygulamaya özgü, rastgele seçilmiş advisory lock anahtarı
+
+
+def lock_schedule(db: Session) -> None:
+    """Çizelge güncellemelerini işlem sonuna kadar sıraya sokar.
+
+    Kurallar (öncelik, hat tekilliği) önce okuyup sonra yazdığı için, kilit olmadan eş zamanlı iki istek
+    birbirini görmeden çakışan zaman yazabilir. SQLite zaten tek yazara izin verdiğinden yalnızca
+    PostgreSQL'de gerekir.
+    """
+    if db.get_bind().dialect.name == "postgresql":
+        db.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": SCHEDULE_LOCK_KEY})
 
 
 def get_workorders(db: Session) -> List[models.WorkOrder]:
