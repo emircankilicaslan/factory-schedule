@@ -51,7 +51,7 @@ docker compose up --build
 # Arka uç (SQLite ile çalışan testler, PostgreSQL gerekmez)
 cd backend
 pip install -r requirements-dev.txt
-python -m pytest            # 22 test
+python -m pytest            # 23 test
 
 # Ön yüz
 cd frontend
