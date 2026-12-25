@@ -32,7 +32,7 @@ docker compose up --build
 - API: http://localhost:8000 (Swagger: `/docs`)
 - PostgreSQL: `localhost:5432` (kullanıcı `app`, parola `app`, veritabanı `factory`; yalnızca yerel geliştirme içindir)
 
-Örnek veri (`backend/app/seed.json`) her açılışta, **ilk operasyon bir sonraki tam saatte başlayacak şekilde ötelenir**; böylece demo her zaman gelecekte kalır ve R3 yüzünden güncellemeler baştan reddedilmez.
+Örnek veri (`backend/app/seed.json`) veritabanı boşken yüklenir ve yüklenirken **ilk operasyon bir sonraki tam saatte başlayacak şekilde ötelenir**. Sonraki açılışlarda veri korunur; zamanı geçen demo operasyonları R3 yüzünden güncellenemez. Örnek veriyi güncel saate göre yeniden kurmak için (mevcut kayıtlar silinir): `docker compose exec backend python -m app.seed`
 
 ## API
 | Yöntem | Yol | Açıklama |
